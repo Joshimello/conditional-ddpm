@@ -1,7 +1,35 @@
-# Conditional DDPM
+# Conditional DDPM for i-CLEVR
 
-Conditional Denoising Diffusion Probabilistic Model (DDPM) for i-CLEVR-style multi-label image generation.  
-The model receives a set of object labels, encodes them as a 24-dimensional multi-hot condition vector, and generates a 64x64 RGB image with a conditional U-Net.
+Conditional Denoising Diffusion Probabilistic Model (DDPM) for i-CLEVR-style multi-label image generation. The model receives one to three object labels, encodes them as a 24-dimensional multi-hot condition vector, and generates a 64x64 RGB image with a conditional U-Net.
+
+## Results
+
+| Split           | Conditions | Generated PNGs | Evaluator accuracy |
+| --------------- | ---------: | -------------: | -----------------: |
+| `test.json`     |         32 |             32 |         `0.930556` |
+| `new_test.json` |         32 |             32 |         `0.928571` |
+
+| `test.json` generations                                        | `new_test.json` generations                                            |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| ![Generated images for test.json](assets/readme/test_grid.png) | ![Generated images for new_test.json](assets/readme/new_test_grid.png) |
+
+![Denoising process for red sphere, cyan cylinder, cyan cube](assets/readme/denoise_process.png)
+
+## Architecture
+
+The model is a classifier-free guided conditional U-Net denoiser inside a DDPM sampler. It receives a noisy image `x_t`, a timestep `t`, and a 24-dimensional object-condition vector, then predicts the Gaussian noise `epsilon_theta` that should be removed.
+
+![Conditional DDPM architecture](assets/readme/architecture.svg)
+
+Key model choices:
+
+- `objects.json` defines 24 labels from 8 colors x 3 shapes.
+- Each label set is encoded as a 24-dimensional multi-hot vector.
+- The U-Net uses base channels `128` with channel multipliers `(1, 2, 2, 4)`.
+- Timestep embeddings and condition embeddings are projected by MLPs, summed, and injected into every residual block.
+- Self-attention is used at the `16x16` resolution and in the bottleneck.
+- Training uses epsilon prediction with a cosine beta schedule over `1,000` timesteps.
+- Sampling uses the EMA model by default and classifier-free guidance.
 
 ## Repository Layout
 

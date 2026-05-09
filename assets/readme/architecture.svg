@@ -1,0 +1,115 @@
+<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Conditional U-Net model architecture</title>
+  <desc id="desc">Model architecture diagram for a conditional DDPM denoiser. A noisy image, timestep embedding, and object-label condition embedding enter a U-Net with residual blocks, attention, skip connections, and an epsilon noise prediction output.</desc>
+
+  <!-- Arrows sit behind nodes. Arrowheads are manual chevrons for reliable Markdown/SVG rendering. -->
+  <path d="M180 112 L236 112" fill="none" stroke="#504e49" stroke-width="1.5"/>
+  <path d="M228 108 L236 112 L228 116" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M180 408 L236 408" fill="none" stroke="#504e49" stroke-width="1.5"/>
+  <path d="M228 404 L236 408 L228 412" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M332 156 L332 214" fill="none" stroke="#504e49" stroke-width="1.5"/>
+  <path d="M328 206 L332 214 L336 206" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M332 364 L332 306" fill="none" stroke="#504e49" stroke-width="1.5"/>
+  <path d="M328 314 L332 306 L336 314" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M400 260 L468 260" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+  <path d="M460 256 L468 260 L460 264" fill="none" stroke="#1B365D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M264 260 L220 260 L220 188 L520 188 L520 214" fill="none" stroke="#B2B1AC" stroke-width="1.3" stroke-dasharray="5 5"/>
+  <path d="M516 206 L520 214 L524 206" fill="none" stroke="#B2B1AC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M264 260 L220 260 L220 332 L520 332 L520 306" fill="none" stroke="#B2B1AC" stroke-width="1.3" stroke-dasharray="5 5"/>
+  <path d="M516 314 L520 306 L524 314" fill="none" stroke="#B2B1AC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M568 260 L644 260" fill="none" stroke="#1B365D" stroke-width="1.8"/>
+  <path d="M636 256 L644 260 L636 264" fill="none" stroke="#1B365D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M744 260 L800 260" fill="none" stroke="#504e49" stroke-width="1.5"/>
+  <path d="M792 256 L800 260 L792 264" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M332 156 L332 188 L680 188 L680 214" fill="none" stroke="#B2B1AC" stroke-width="1.3" stroke-dasharray="5 5"/>
+  <path d="M676 206 L680 214 L684 206" fill="none" stroke="#B2B1AC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M332 364 L332 332 L680 332 L680 306" fill="none" stroke="#B2B1AC" stroke-width="1.3" stroke-dasharray="5 5"/>
+  <path d="M676 314 L680 306 L684 314" fill="none" stroke="#B2B1AC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Arrow labels. -->
+  <rect x="188" y="98" width="48" height="16" rx="2" fill="#ffffff"/>
+  <text x="212" y="110" fill="#504e49" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle" letter-spacing="1.2">T</text>
+
+  <rect x="188" y="394" width="48" height="16" rx="2" fill="#ffffff"/>
+  <text x="212" y="406" fill="#504e49" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle" letter-spacing="1.2">Y</text>
+
+  <rect x="408" y="246" width="56" height="16" rx="2" fill="#ffffff"/>
+  <text x="436" y="258" fill="#1B365D" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle" letter-spacing="1.2">EMB</text>
+
+  <rect x="236" y="178" width="112" height="16" rx="2" fill="#ffffff"/>
+  <text x="292" y="190" fill="#6b6a64" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle" letter-spacing="1.2">SKIP FEATURES</text>
+
+  <rect x="236" y="322" width="112" height="16" rx="2" fill="#ffffff"/>
+  <text x="292" y="334" fill="#6b6a64" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle" letter-spacing="1.2">SKIP FEATURES</text>
+
+  <!-- Input nodes. -->
+  <rect x="64" y="76" width="116" height="72" rx="6" fill="#E9E8E1" stroke="#6b6a64" stroke-width="1"/>
+  <text x="82" y="96" fill="#6b6a64" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">TIME</text>
+  <text x="122" y="120" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Timestep</text>
+  <text x="122" y="136" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">t</text>
+
+  <rect x="64" y="224" width="116" height="72" rx="6" fill="#E9E8E1" stroke="#6b6a64" stroke-width="1"/>
+  <text x="82" y="244" fill="#6b6a64" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">IMAGE</text>
+  <text x="122" y="268" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Noisy image</text>
+  <text x="122" y="284" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">x_t · 64x64</text>
+
+  <rect x="64" y="372" width="116" height="72" rx="6" fill="#E9E8E1" stroke="#6b6a64" stroke-width="1"/>
+  <text x="82" y="392" fill="#6b6a64" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">LABEL</text>
+  <text x="122" y="416" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Condition</text>
+  <text x="122" y="432" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">24-dim multi-hot</text>
+
+  <!-- Embeddings. -->
+  <rect x="236" y="76" width="192" height="80" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1"/>
+  <text x="256" y="98" fill="#141413" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">EMBED</text>
+  <text x="332" y="122" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Sinusoidal + MLP</text>
+  <text x="332" y="140" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">timestep embedding</text>
+
+  <rect x="236" y="364" width="192" height="80" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1"/>
+  <text x="256" y="386" fill="#141413" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">EMBED</text>
+  <text x="332" y="410" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Condition MLP</text>
+  <text x="332" y="428" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">label embedding</text>
+
+  <rect x="264" y="214" width="136" height="92" rx="6" fill="#EEF2F7" stroke="#1B365D" stroke-width="1.2"/>
+  <text x="284" y="238" fill="#1B365D" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">SUM</text>
+  <text x="332" y="264" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Shared emb</text>
+  <text x="332" y="284" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">time + condition</text>
+
+  <!-- U-Net body. -->
+  <rect x="468" y="214" width="100" height="92" rx="6" fill="#EEF2F7" stroke="#1B365D" stroke-width="1.2"/>
+  <text x="488" y="238" fill="#1B365D" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">DOWN</text>
+  <text x="518" y="264" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Encoder</text>
+  <text x="518" y="284" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">ResBlocks</text>
+
+  <rect x="596" y="204" width="148" height="112" rx="6" fill="#EEF2F7" stroke="#1B365D" stroke-width="1.2"/>
+  <text x="616" y="228" fill="#1B365D" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">BOTTLENECK</text>
+  <text x="670" y="256" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Res + Attention</text>
+  <text x="670" y="276" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">lowest resolution</text>
+  <text x="670" y="294" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">global context</text>
+
+  <rect x="800" y="214" width="100" height="92" rx="6" fill="#faf9f5" stroke="#141413" stroke-width="1"/>
+  <text x="820" y="238" fill="#141413" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">UP</text>
+  <text x="850" y="264" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Decoder</text>
+  <text x="850" y="284" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">concat skips</text>
+
+  <rect x="800" y="356" width="100" height="72" rx="6" fill="#EAE9E2" stroke="#504e49" stroke-width="1"/>
+  <text x="820" y="376" fill="#504e49" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" letter-spacing="2">PREDICT</text>
+  <text x="850" y="400" fill="#141413" font-size="16" font-weight="600" font-family="Charter, Georgia, Palatino, serif" text-anchor="middle">Noise</text>
+  <text x="850" y="416" fill="#504e49" font-size="11" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">epsilon_theta</text>
+
+  <path d="M850 306 L850 356" fill="none" stroke="#504e49" stroke-width="1.5"/>
+  <path d="M846 348 L850 356 L854 348" fill="none" stroke="#504e49" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Resolution hints. -->
+  <text x="518" y="330" fill="#6b6a64" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">64 -> 32 -> 16 -> 8</text>
+  <text x="850" y="330" fill="#6b6a64" font-size="10" font-family="'JetBrains Mono', 'SF Mono', Consolas, monospace" text-anchor="middle">8 -> 16 -> 32 -> 64</text>
+</svg>
